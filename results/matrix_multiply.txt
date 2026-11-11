@@ -1,0 +1,51 @@
+
+=== matrix multiply, n = 256 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial i-j-k                       1      9.832677     1.00x        100%     ok
+serial i-k-j                       1      6.075302     1.00x        100%     ok
+i-j-k, parallel i                  1      8.455817     1.16x        116%     ok
+i-j-k, collapse(2)                 1      8.548996     1.15x        115%     ok
+i-k-j, parallel i                  1      5.318779     1.14x        114%     ok
+i-j-k, parallel i                  2      4.486606     2.19x        110%     ok
+i-j-k, collapse(2)                 2      4.284713     2.29x        115%     ok
+i-k-j, parallel i                  2      3.222727     1.89x         94%     ok
+i-j-k, parallel i                  4      2.039117     4.82x        121%     ok
+i-j-k, collapse(2)                 4      2.067015     4.76x        119%     ok
+i-k-j, parallel i                  4      1.875477     3.24x         81%     ok
+i-j-k, parallel i                  8      2.945227     3.34x         42%     ok
+i-j-k, collapse(2)                 8      3.037669     3.24x         40%     ok
+i-k-j, parallel i                  8      1.408442     4.31x         54%     ok
+
+=== matrix multiply, n = 512 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial i-j-k                       1    307.635879     1.00x        100%     ok
+serial i-k-j                       1     47.014754     1.00x        100%     ok
+i-j-k, parallel i                  1    292.999862     1.05x        105%     ok
+i-j-k, collapse(2)                 1    290.096423     1.06x        106%     ok
+i-k-j, parallel i                  1     50.804111     0.93x         93%     ok
+i-j-k, parallel i                  2    122.493491     2.51x        126%     ok
+i-j-k, collapse(2)                 2    126.070753     2.44x        122%     ok
+i-k-j, parallel i                  2     25.823960     1.82x         91%     ok
+i-j-k, parallel i                  4     63.397161     4.85x        121%     ok
+i-j-k, collapse(2)                 4     62.763781     4.90x        123%     ok
+i-k-j, parallel i                  4     14.424831     3.26x         81%     ok
+i-j-k, parallel i                  8     43.806407     7.02x         88%     ok
+i-j-k, collapse(2)                 8     47.267239     6.51x         81%     ok
+i-k-j, parallel i                  8     11.904758     3.95x         49%     ok
+
+=== matrix multiply, n = 1024 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial i-j-k                       1   4570.008390     1.00x        100%     ok
+serial i-k-j                       1    600.259036     1.00x        100%     ok
+i-j-k, parallel i                  1   4585.970150     1.00x        100%     ok
+i-j-k, collapse(2)                 1   4637.030943     0.99x         99%     ok
+i-k-j, parallel i                  1    593.545763     1.01x        101%     ok
+i-j-k, parallel i                  2   1502.204766     3.04x        152%     ok
+i-j-k, collapse(2)                 2   1503.308039     3.04x        152%     ok
+i-k-j, parallel i                  2    281.058274     2.14x        107%     ok
+i-j-k, parallel i                  4    726.448794     6.29x        157%     ok
+i-j-k, collapse(2)                 4    706.213927     6.47x        162%     ok
+i-k-j, parallel i                  4    146.280841     4.10x        103%     ok
+i-j-k, parallel i                  8    492.253285     9.28x        116%     ok
+i-j-k, collapse(2)                 8    963.516295     4.74x         59%     ok
+i-k-j, parallel i                  8     97.714607     6.14x         77%     ok

@@ -1,0 +1,32 @@
+
+=== vector add, n = 100000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.061028     1.00x        100%     ok
+parallel for                       1      0.060038     1.02x        102%     ok
+parallel for                       2      0.023935     2.55x        127%     ok
+parallel for                       4      0.015307     3.99x        100%     ok
+parallel for                       8      0.010790     5.66x         71%     ok
+
+=== vector add, n = 1000000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      1.540009     1.00x        100%     ok
+parallel for                       1      1.262732     1.22x        122%     ok
+parallel for                       2      1.480336     1.04x         52%     ok
+parallel for                       4      1.545545     1.00x         25%     ok
+parallel for                       8      0.931214     1.65x         21%     ok
+
+=== vector add, n = 10000000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     18.115230     1.00x        100%     ok
+parallel for                       1     18.557453     0.98x         98%     ok
+parallel for                       2     18.265394     0.99x         50%     ok
+parallel for                       4     12.955172     1.40x         35%     ok
+parallel for                       8     13.688539     1.32x         17%     ok
+
+=== vector add, n = 100000000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1    195.626435     1.00x        100%     ok
+parallel for                       1    199.680659     0.98x         98%     ok
+parallel for                       2    164.658046     1.19x         59%     ok
+parallel for                       4    128.482743     1.52x         38%     ok
+parallel for                       8    127.620040     1.53x         19%     ok

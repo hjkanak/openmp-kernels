@@ -1,0 +1,43 @@
+
+=== merge sort, n = 10000, cutoff = 2048 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.473471     1.00x        100%     ok
+tasks                              1      0.492101     0.96x         96%     ok
+tasks                              2      0.281254     1.68x         84%     ok
+tasks                              4      0.227314     2.08x         52%     ok
+tasks                              8     13.274504     0.04x          0%     ok
+
+=== merge sort, n = 100000, cutoff = 2048 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      5.810147     1.00x        100%     ok
+tasks                              1      5.724471     1.01x        101%     ok
+tasks                              2      3.159026     1.84x         92%     ok
+tasks                              4      2.123836     2.74x         68%     ok
+tasks                              8      2.342618     2.48x         31%     ok
+
+=== merge sort, n = 1000000, cutoff = 2048 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     69.841495     1.00x        100%     ok
+tasks                              1     71.204154     0.98x         98%     ok
+tasks                              2     38.727859     1.80x         90%     ok
+tasks                              4     27.398569     2.55x         64%     ok
+tasks                              8     23.661572     2.95x         37%     ok
+
+=== merge sort, n = 10000000, cutoff = 2048 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1    858.168181     1.00x        100%     ok
+tasks                              1    861.858325     1.00x        100%     ok
+tasks                              2    460.898367     1.86x         93%     ok
+tasks                              4    363.973210     2.36x         59%     ok
+tasks                              8    231.183088     3.71x         46%     ok
+
+=== cutoff sweep, n = 10000000, 8 threads ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1    871.244677     1.00x        100%     ok
+cutoff 16                          8   1230.262689     0.71x          9%     ok
+cutoff 128                         8    261.490300     3.33x         42%     ok
+cutoff 1024                        8    247.921459     3.51x         44%     ok
+cutoff 8192                        8    234.506610     3.72x         46%     ok
+cutoff 65536                       8    250.704928     3.48x         43%     ok
+cutoff 524288                      8    237.597738     3.67x         46%     ok
+cutoff 4194304                     8    277.185492     3.14x         39%     ok

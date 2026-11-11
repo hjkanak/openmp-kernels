@@ -1,0 +1,128 @@
+
+=== n = 100000, uniform (20 steps each) ===
+serial: 0.9079 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |      0.773     1.17x       117% |      0.788     1.15x       115% |      0.853     1.06x       106% 
+      2 |      0.397     2.29x       114% |      0.401     2.26x       113% |      0.379     2.39x       120% 
+      4 |      0.194     4.68x       117% |      0.204     4.46x       112% |      0.180     5.03x       126% 
+      8 |      0.207     4.40x        55% |      0.147     6.16x        77% |      0.144     6.32x        79% 
+
+=== n = 100000, sawtooth (cost = (i % 1000) / 25) ===
+serial: 0.9570 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |      0.933     1.03x       103% |      0.938     1.02x       102% |      0.930     1.03x       103% 
+      2 |      0.501     1.91x        96% |      0.507     1.89x        94% |      0.491     1.95x        97% 
+      4 |      0.240     3.99x       100% |      0.244     3.92x        98% |      0.240     3.99x       100% 
+      8 |      0.259     3.70x        46% |      0.167     5.73x        72% |      0.183     5.23x        65% 
+
+=== n = 100000, ramp (cost grows with i) ===
+serial: 0.8800 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |      0.842     1.05x       105% |      0.857     1.03x       103% |      1.061     0.83x        83% 
+      2 |      0.870     1.01x        51% |      0.525     1.68x        84% |      0.473     1.86x        93% 
+      4 |      0.415     2.12x        53% |      0.231     3.80x        95% |      0.223     3.94x        99% 
+      8 |      0.384     2.29x        29% |      0.165     5.33x        67% |      0.161     5.46x        68% 
+
+=== n = 100000, clustered (first 5% are 400x heavier) ===
+serial: 2.8446 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |      2.961     0.96x        96% |      2.931     0.97x        97% |      2.930     0.97x        97% 
+      2 |      2.986     0.95x        48% |      1.710     1.66x        83% |      2.897     0.98x        49% 
+      4 |      2.879     0.99x        25% |      0.874     3.26x        81% |      2.861     0.99x        25% 
+      8 |      5.946     0.48x         6% |      0.733     3.88x        49% |      4.947     0.58x         7% 
+
+=== n = 1000000, uniform (20 steps each) ===
+serial: 7.2995 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |      7.528     0.97x        97% |      7.918     0.92x        92% |      7.763     0.94x        94% 
+      2 |      4.269     1.71x        85% |      4.619     1.58x        79% |      4.041     1.81x        90% 
+      4 |      3.601     2.03x        51% |      3.007     2.43x        61% |      2.251     3.24x        81% 
+      8 |      2.180     3.35x        42% |      1.843     3.96x        50% |      3.027     2.41x        30% 
+
+=== n = 1000000, sawtooth (cost = (i % 1000) / 25) ===
+serial: 10.2598 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |     10.125     1.01x       101% |     11.406     0.90x        90% |     10.180     1.01x       101% 
+      2 |      6.083     1.69x        84% |      6.952     1.48x        74% |      7.888     1.30x        65% 
+      4 |      2.964     3.46x        87% |      3.117     3.29x        82% |      2.738     3.75x        94% 
+      8 |      2.494     4.11x        51% |      1.882     5.45x        68% |      1.681     6.10x        76% 
+
+=== n = 1000000, ramp (cost grows with i) ===
+serial: 9.1810 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |      8.837     1.04x       104% |      8.975     1.02x       102% |      8.808     1.04x       104% 
+      2 |      7.118     1.29x        64% |      4.805     1.91x        96% |      4.451     2.06x       103% 
+      4 |      4.396     2.09x        52% |      2.562     3.58x        90% |      2.349     3.91x        98% 
+      8 |      3.804     2.41x        30% |      2.015     4.56x        57% |      2.112     4.35x        54% 
+
+=== n = 1000000, clustered (first 5% are 400x heavier) ===
+serial: 33.5643 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |     33.407     1.00x       100% |     34.207     0.98x        98% |     32.111     1.05x       105% 
+      2 |     31.319     1.07x        54% |     16.838     1.99x       100% |     30.050     1.12x        56% 
+      4 |     30.381     1.10x        28% |      8.323     4.03x       101% |     29.816     1.13x        28% 
+      8 |     28.899     1.16x        15% |      4.959     6.77x        85% |     29.475     1.14x        14% 
+
+=== n = 10000000, uniform (20 steps each) ===
+serial: 80.9042 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |     81.004     1.00x       100% |     92.505     0.87x        87% |     81.064     1.00x       100% 
+      2 |     43.763     1.85x        92% |     43.340     1.87x        93% |     41.433     1.95x        98% 
+      4 |     20.013     4.04x       101% |     24.266     3.33x        83% |     20.332     3.98x        99% 
+      8 |     23.007     3.52x        44% |     18.736     4.32x        54% |     14.894     5.43x        68% 
+
+=== n = 10000000, sawtooth (cost = (i % 1000) / 25) ===
+serial: 103.3978 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |    102.148     1.01x       101% |    100.991     1.02x       102% |    101.344     1.02x       102% 
+      2 |     51.818     2.00x       100% |     53.860     1.92x        96% |     51.744     2.00x       100% 
+      4 |     26.544     3.90x        97% |     29.330     3.53x        88% |     25.884     3.99x       100% 
+      8 |     25.618     4.04x        50% |     19.645     5.26x        66% |     19.422     5.32x        67% 
+
+=== n = 10000000, ramp (cost grows with i) ===
+serial: 94.9543 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |     95.763     0.99x        99% |     91.490     1.04x       104% |     94.321     1.01x       101% 
+      2 |     72.896     1.30x        65% |     51.347     1.85x        92% |     46.852     2.03x       101% 
+      4 |     42.904     2.21x        55% |     27.426     3.46x        87% |     23.720     4.00x       100% 
+      8 |     27.960     3.40x        42% |     20.444     4.64x        58% |     18.927     5.02x        63% 
+
+=== n = 10000000, clustered (first 5% are 400x heavier) ===
+serial: 330.4421 ms
+threads | static                            | dynamic,100                       | guided                           
+        |         ms   speedup efficiency |         ms   speedup efficiency |         ms   speedup efficiency
+      1 |    307.408     1.07x       107% |    313.295     1.05x       105% |    303.046     1.09x       109% 
+      2 |    300.606     1.10x        55% |    161.041     2.05x       103% |    297.725     1.11x        55% 
+      4 |    296.650     1.11x        28% |     85.794     3.85x        96% |    300.481     1.10x        27% 
+      8 |    308.426     1.07x        13% |     51.290     6.44x        81% |    292.657     1.13x        14% 
+
+=== chunk size sweep, n = 1000000, 8 threads, ramp (cost grows with i) ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      9.015804     1.00x        100%     ok
+dynamic, chunk 1                   8     30.366360     0.30x          4%     ok
+static, chunk 1                    8      2.818009     3.20x         40%     ok
+dynamic, chunk 4                   8      7.432574     1.21x         15%     ok
+static, chunk 4                    8      2.538192     3.55x         44%     ok
+dynamic, chunk 16                  8      2.718480     3.32x         41%     ok
+static, chunk 16                   8      2.470323     3.65x         46%     ok
+dynamic, chunk 64                  8      1.951767     4.62x         58%     ok
+static, chunk 64                   8      2.407167     3.75x         47%     ok
+dynamic, chunk 256                 8      1.886012     4.78x         60%     ok
+static, chunk 256                  8      2.273038     3.97x         50%     ok
+dynamic, chunk 1024                8      1.820842     4.95x         62%     ok
+static, chunk 1024                 8      2.311664     3.90x         49%     ok
+dynamic, chunk 4096                8      1.640475     5.50x         69%     ok
+static, chunk 4096                 8      2.229592     4.04x         51%     ok
+dynamic, chunk 16384               8      1.945459     4.63x         58%     ok
+static, chunk 16384                8      2.494437     3.61x         45%     ok

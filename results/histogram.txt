@@ -1,0 +1,59 @@
+
+=== histogram of 0..9, n = 1000000 ===
+counts: 99880 99995 99637 100039 99851 100003 100033 100150 99928 100484
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.376083     1.00x        100%     ok
+array reduction                    1      0.367771     1.02x        102%     ok
+private bins + merge               1      0.391125     0.96x         96%     ok
+atomic per element                 1      7.342045     0.05x          5%     ok
+critical per element               1     20.935055     0.02x          2%     ok
+array reduction                    2      0.167494     2.25x        112%     ok
+private bins + merge               2      0.171688     2.19x        110%     ok
+atomic per element                 2     10.275270     0.04x          2%     ok
+critical per element               2     20.096152     0.02x          1%     ok
+array reduction                    4      0.169739     2.22x         55%     ok
+private bins + merge               4      0.114871     3.27x         82%     ok
+atomic per element                 4     12.214434     0.03x          1%     ok
+critical per element               4     59.411910     0.01x          0%     ok
+array reduction                    8      0.072977     5.15x         64%     ok
+private bins + merge               8      0.072888     5.16x         64%     ok
+atomic per element                 8     12.486320     0.03x          0%     ok
+critical per element               8     90.690175     0.00x          0%     ok
+
+=== histogram of 0..9, n = 10000000 ===
+counts: 999724 1000468 999986 1000413 1000187 1000643 999098 999620 998937 1000924
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      5.468666     1.00x        100%     ok
+array reduction                    1      4.631638     1.18x        118%     ok
+private bins + merge               1      4.516760     1.21x        121%     ok
+atomic per element                 1     43.407293     0.13x         13%     ok
+critical per element               1    130.456855     0.04x          4%     ok
+array reduction                    2      3.307378     1.65x         83%     ok
+private bins + merge               2      4.564470     1.20x         60%     ok
+atomic per element                 2    113.223330     0.05x          2%     ok
+critical per element               2    253.193535     0.02x          1%     ok
+array reduction                    4      2.056373     2.66x         66%     ok
+private bins + merge               4      2.748406     1.99x         50%     ok
+atomic per element                 4    110.031331     0.05x          1%     ok
+critical per element               4    679.232816     0.01x          0%     ok
+array reduction                    8      2.234453     2.45x         31%     ok
+private bins + merge               8      2.095643     2.61x         33%     ok
+atomic per element                 8    111.895554     0.05x          1%     ok
+critical per element               8   1000.944662     0.01x          0%     ok
+
+=== histogram of 0..9, n = 100000000 ===
+counts: 10001955 10000203 10002691 10001176 9999928 9998863 9998806 9999992 10000822 9995564
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     50.643216     1.00x        100%     ok
+array reduction                    1     52.416421     0.97x         97%     ok
+private bins + merge               1     52.824025     0.96x         96%     ok
+atomic per element                 1    430.779055     0.12x         12%     ok
+array reduction                    2     30.758848     1.65x         82%     ok
+private bins + merge               2     30.245835     1.67x         84%     ok
+atomic per element                 2    980.984086     0.05x          3%     ok
+array reduction                    4     22.263264     2.27x         57%     ok
+private bins + merge               4     22.078269     2.29x         57%     ok
+atomic per element                 4    984.833628     0.05x          1%     ok
+array reduction                    8     22.451033     2.26x         28%     ok
+private bins + merge               8     23.247851     2.18x         27%     ok
+atomic per element                 8   1126.864766     0.04x          1%     ok

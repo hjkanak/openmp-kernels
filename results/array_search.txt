@@ -1,0 +1,117 @@
+
+=== array search, n = 1000000, found early (10%) ===
+first index: 100000
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.148243     1.00x        100%     ok
+full scan, reduction(min)          1      0.955289     0.16x         16%     ok
+early exit                         1      0.092944     1.59x        159%     ok
+full scan, reduction(min)          2      0.249488     0.59x         30%     ok
+early exit                         2      0.046515     3.19x        159%     ok
+full scan, reduction(min)          4      0.576823     0.26x          6%     ok
+early exit                         4      0.040510     3.66x         91%     ok
+full scan, reduction(min)          8      6.416119     0.02x          0%     ok
+early exit                         8      6.516786     0.02x          0%     ok
+
+=== array search, n = 1000000, found late (90%) ===
+first index: 900000
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.271323     1.00x        100%     ok
+full scan, reduction(min)          1      0.281291     0.96x         96%     ok
+early exit                         1      0.257705     1.05x        105%     ok
+full scan, reduction(min)          2      0.152374     1.78x         89%     ok
+early exit                         2      0.127831     2.12x        106%     ok
+full scan, reduction(min)          4      0.074372     3.65x         91%     ok
+early exit                         4      0.066540     4.08x        102%     ok
+full scan, reduction(min)          8      0.097788     2.77x         35%     ok
+early exit                         8      0.058078     4.67x         58%     ok
+
+=== array search, n = 1000000, not present ===
+first index: -1
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.235145     1.00x        100%     ok
+full scan, reduction(min)          1      0.233890     1.01x        101%     ok
+early exit                         1      0.236548     0.99x         99%     ok
+full scan, reduction(min)          2      0.153834     1.53x         76%     ok
+early exit                         2      0.142911     1.65x         82%     ok
+full scan, reduction(min)          4      0.173197     1.36x         34%     ok
+early exit                         4      0.070425     3.34x         83%     ok
+full scan, reduction(min)          8      0.096247     2.44x         31%     ok
+early exit                         8      0.062778     3.75x         47%     ok
+
+=== array search, n = 10000000, found early (10%) ===
+first index: 1000000
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.259143     1.00x        100%     ok
+full scan, reduction(min)          1      4.242947     0.06x          6%     ok
+early exit                         1      0.513023     0.51x         51%     ok
+full scan, reduction(min)          2      2.801012     0.09x          5%     ok
+early exit                         2      0.147610     1.76x         88%     ok
+full scan, reduction(min)          4      1.873920     0.14x          3%     ok
+early exit                         4      0.064685     4.01x        100%     ok
+full scan, reduction(min)          8      2.196639     0.12x          1%     ok
+early exit                         8      0.064211     4.04x         50%     ok
+
+=== array search, n = 10000000, found late (90%) ===
+first index: 9000000
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      3.730654     1.00x        100%     ok
+full scan, reduction(min)          1      3.848395     0.97x         97%     ok
+early exit                         1      3.462130     1.08x        108%     ok
+full scan, reduction(min)          2      2.633791     1.42x         71%     ok
+early exit                         2      2.187157     1.71x         85%     ok
+full scan, reduction(min)          4      2.100969     1.78x         44%     ok
+early exit                         4      2.731739     1.37x         34%     ok
+full scan, reduction(min)          8      8.940657     0.42x          5%     ok
+early exit                         8      3.403009     1.10x         14%     ok
+
+=== array search, n = 10000000, not present ===
+first index: -1
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      5.032034     1.00x        100%     ok
+full scan, reduction(min)          1      4.594389     1.10x        110%     ok
+early exit                         1      4.567767     1.10x        110%     ok
+full scan, reduction(min)          2      3.590165     1.40x         70%     ok
+early exit                         2      2.716135     1.85x         93%     ok
+full scan, reduction(min)          4      1.970511     2.55x         64%     ok
+early exit                         4      1.904165     2.64x         66%     ok
+full scan, reduction(min)          8      2.133988     2.36x         29%     ok
+early exit                         8      2.350098     2.14x         27%     ok
+
+=== array search, n = 100000000, found early (10%) ===
+first index: 10000000
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      4.443481     1.00x        100%     ok
+full scan, reduction(min)          1     34.316896     0.13x         13%     ok
+early exit                         1      3.831916     1.16x        116%     ok
+full scan, reduction(min)          2     25.259173     0.18x          9%     ok
+early exit                         2      2.425750     1.83x         92%     ok
+full scan, reduction(min)          4     19.442580     0.23x          6%     ok
+early exit                         4      2.008585     2.21x         55%     ok
+full scan, reduction(min)          8     20.975429     0.21x          3%     ok
+early exit                         8      2.178397     2.04x         25%     ok
+
+=== array search, n = 100000000, found late (90%) ===
+first index: 90000000
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     32.300489     1.00x        100%     ok
+full scan, reduction(min)          1     34.161872     0.95x         95%     ok
+early exit                         1     33.144364     0.97x         97%     ok
+full scan, reduction(min)          2     25.059768     1.29x         64%     ok
+early exit                         2     22.757241     1.42x         71%     ok
+full scan, reduction(min)          4     22.584441     1.43x         36%     ok
+early exit                         4     21.426477     1.51x         38%     ok
+full scan, reduction(min)          8     23.535725     1.37x         17%     ok
+early exit                         8     21.498275     1.50x         19%     ok
+
+=== array search, n = 100000000, not present ===
+first index: -1
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     36.243594     1.00x        100%     ok
+full scan, reduction(min)          1     35.561512     1.02x        102%     ok
+early exit                         1     36.558654     0.99x         99%     ok
+full scan, reduction(min)          2     25.031495     1.45x         72%     ok
+early exit                         2     24.809850     1.46x         73%     ok
+full scan, reduction(min)          4     20.292008     1.79x         45%     ok
+early exit                         4     20.200480     1.79x         45%     ok
+full scan, reduction(min)          8     22.401348     1.62x         20%     ok
+early exit                         8     21.621607     1.68x         21%     ok

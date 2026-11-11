@@ -1,0 +1,30 @@
+
+=== bubble sort, n = 2000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial bubble sort                 1      5.045091     1.00x        100%     ok
+serial odd-even (baseline)         1      1.225102     1.00x        100%     ok
+odd-even transposition             1      1.568063     0.78x         78%     ok
+odd-even transposition             2      1.242438     0.99x         49%     ok
+odd-even transposition             4      0.884298     1.39x         35%     ok
+odd-even transposition             8      1.067296     1.15x         14%     ok
+(std::sort on the same input: 0.0683 ms)
+
+=== bubble sort, n = 10000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial bubble sort                 1    151.434956     1.00x        100%     ok
+serial odd-even (baseline)         1     31.699952     1.00x        100%     ok
+odd-even transposition             1     31.397307     1.01x        101%     ok
+odd-even transposition             2     18.234113     1.74x         87%     ok
+odd-even transposition             4     11.157389     2.84x         71%     ok
+odd-even transposition             8     11.608654     2.73x         34%     ok
+(std::sort on the same input: 0.3919 ms)
+
+=== bubble sort, n = 30000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial bubble sort                 1   1688.199361     1.00x        100%     ok
+serial odd-even (baseline)         1    348.614738     1.00x        100%     ok
+odd-even transposition             1    352.695496     0.99x         99%     ok
+odd-even transposition             2    140.698410     2.48x        124%     ok
+odd-even transposition             4     81.862728     4.26x        106%     ok
+odd-even transposition             8     73.688638     4.73x         59%     ok
+(std::sort on the same input: 1.2187 ms)

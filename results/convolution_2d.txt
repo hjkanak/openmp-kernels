@@ -1,0 +1,55 @@
+
+=== correctness ===
+5x5 example with box filter: ok
+box blur                   parallel matches serial: ok
+gaussian blur              parallel matches serial: ok
+sharpen                    parallel matches serial: ok
+sobel (horizontal edges)   parallel matches serial: ok
+
+=== convolution (box blur), image 512 x 512 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.596641     1.00x        100%     ok
+parallel for (rows)                1      0.610923     0.98x         98%     ok
+parallel for collapse(2)           1      0.717162     0.83x         83%     ok
+parallel for + simd                1      0.437636     1.36x        136%     ok
+parallel for (rows)                2      2.717827     0.22x         11%     ok
+parallel for collapse(2)           2      0.491150     1.21x         61%     ok
+parallel for + simd                2      0.309975     1.92x         96%     ok
+parallel for (rows)                4      0.347520     1.72x         43%     ok
+parallel for collapse(2)           4      0.442371     1.35x         34%     ok
+parallel for + simd                4      0.221655     2.69x         67%     ok
+parallel for (rows)                8     19.064643     0.03x          0%     ok
+parallel for collapse(2)           8      0.442383     1.35x         17%     ok
+parallel for + simd                8      0.133489     4.47x         56%     ok
+
+=== convolution (box blur), image 2048 x 2048 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      8.216267     1.00x        100%     ok
+parallel for (rows)                1      8.282784     0.99x         99%     ok
+parallel for collapse(2)           1     11.173658     0.74x         74%     ok
+parallel for + simd                1      7.962076     1.03x        103%     ok
+parallel for (rows)                2      4.704178     1.75x         87%     ok
+parallel for collapse(2)           2      5.846368     1.41x         70%     ok
+parallel for + simd                2      4.760415     1.73x         86%     ok
+parallel for (rows)                4      2.999437     2.74x         68%     ok
+parallel for collapse(2)           4      3.032191     2.71x         68%     ok
+parallel for + simd                4      2.661786     3.09x         77%     ok
+parallel for (rows)                8     11.791454     0.70x          9%     ok
+parallel for collapse(2)           8      3.591970     2.29x         29%     ok
+parallel for + simd                8      2.673941     3.07x         38%     ok
+
+=== convolution (box blur), image 8192 x 8192 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1    142.599482     1.00x        100%     ok
+parallel for (rows)                1    138.433168     1.03x        103%     ok
+parallel for collapse(2)           1    188.589775     0.76x         76%     ok
+parallel for + simd                1    136.471614     1.04x        104%     ok
+parallel for (rows)                2     73.570395     1.94x         97%     ok
+parallel for collapse(2)           2     97.984980     1.46x         73%     ok
+parallel for + simd                2     68.786956     2.07x        104%     ok
+parallel for (rows)                4     44.691311     3.19x         80%     ok
+parallel for collapse(2)           4     54.017173     2.64x         66%     ok
+parallel for + simd                4     47.158630     3.02x         76%     ok
+parallel for (rows)                8     46.566605     3.06x         38%     ok
+parallel for collapse(2)           8     48.661920     2.93x         37%     ok
+parallel for + simd                8     46.541336     3.06x         38%     ok

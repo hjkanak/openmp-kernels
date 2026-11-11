@@ -1,0 +1,76 @@
+
+=== max / min with index, n = 10000000 ===
+
+maximum (value 1000000, first at index 642238)
+variant                      threads     time (ms)   speedup  efficiency  check
+serial value+index                 1      7.784090     1.00x        100%     ok
+reduction (value only)             1      5.625375     1.38x        138%     ok
+declared reduction                 1     10.100485     0.77x         77%     ok
+per-thread + combine               1      3.804850     2.05x        205%     ok
+critical section                   1    130.199179     0.06x          6%     ok
+reduction (value only)             2      3.420942     2.28x        114%     ok
+declared reduction                 2      5.298168     1.47x         73%     ok
+per-thread + combine               2      2.523107     3.09x        154%     ok
+critical section                   2    206.039091     0.04x          2%     ok
+reduction (value only)             4      2.061295     3.78x         94%     ok
+declared reduction                 4      2.824934     2.76x         69%     ok
+per-thread + combine               4      1.730428     4.50x        112%     ok
+critical section                   4    356.001039     0.02x          1%     ok
+reduction (value only)             8      2.074909     3.75x         47%     ok
+declared reduction                 8      2.598396     3.00x         37%     ok
+per-thread + combine               8      2.282310     3.41x         43%     ok
+critical section                   8    729.886616     0.01x          0%     ok
+
+minimum (value 0, first at index 210609)
+variant                      threads     time (ms)   speedup  efficiency  check
+serial value+index                 1      6.658731     1.00x        100%     ok
+reduction (value only)             1      5.773600     1.15x        115%     ok
+declared reduction                 1     10.458491     0.64x         64%     ok
+per-thread + combine               1      4.130132     1.61x        161%     ok
+critical section                   1    132.487809     0.05x          5%     ok
+reduction (value only)             2      3.386889     1.97x         98%     ok
+declared reduction                 2      5.430334     1.23x         61%     ok
+per-thread + combine               2      3.013196     2.21x        110%     ok
+critical section                   2    233.143400     0.03x          1%     ok
+reduction (value only)             4      2.084707     3.19x         80%     ok
+declared reduction                 4      3.711794     1.79x         45%     ok
+per-thread + combine               4      2.270733     2.93x         73%     ok
+critical section                   4    435.216704     0.02x          0%     ok
+reduction (value only)             8      2.865826     2.32x         29%     ok
+declared reduction                 8      2.718253     2.45x         31%     ok
+per-thread + combine               8      2.508948     2.65x         33%     ok
+critical section                   8    796.707607     0.01x          0%     ok
+
+=== max / min with index, n = 100000000 ===
+
+maximum (value 1000000, first at index 642238)
+variant                      threads     time (ms)   speedup  efficiency  check
+serial value+index                 1     66.257650     1.00x        100%     ok
+reduction (value only)             1     60.605957     1.09x        109%     ok
+declared reduction                 1    109.353826     0.61x         61%     ok
+per-thread + combine               1     43.850885     1.51x        151%     ok
+reduction (value only)             2     32.050751     2.07x        103%     ok
+declared reduction                 2     54.119844     1.22x         61%     ok
+per-thread + combine               2     25.448633     2.60x        130%     ok
+reduction (value only)             4     20.944414     3.16x         79%     ok
+declared reduction                 4     29.424616     2.25x         56%     ok
+per-thread + combine               4     20.452314     3.24x         81%     ok
+reduction (value only)             8     23.472108     2.82x         35%     ok
+declared reduction                 8     27.154947     2.44x         30%     ok
+per-thread + combine               8     22.831307     2.90x         36%     ok
+
+minimum (value 0, first at index 210609)
+variant                      threads     time (ms)   speedup  efficiency  check
+serial value+index                 1     62.692045     1.00x        100%     ok
+reduction (value only)             1     54.764702     1.14x        114%     ok
+declared reduction                 1    104.473989     0.60x         60%     ok
+per-thread + combine               1     43.583644     1.44x        144%     ok
+reduction (value only)             2     33.608530     1.87x         93%     ok
+declared reduction                 2     55.058811     1.14x         57%     ok
+per-thread + combine               2     27.832202     2.25x        113%     ok
+reduction (value only)             4     28.379109     2.21x         55%     ok
+declared reduction                 4     30.151773     2.08x         52%     ok
+per-thread + combine               4     21.177059     2.96x         74%     ok
+reduction (value only)             8     23.221355     2.70x         34%     ok
+declared reduction                 8     26.450164     2.37x         30%     ok
+per-thread + combine               8     25.769352     2.43x         30%     ok

@@ -1,0 +1,36 @@
+
+=== matrix add, 8 x 8 (tiny), time per call ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      0.000029     1.00x        100%     ok
+parallel for (outer loop)          1      0.000177     0.16x         16%     ok
+parallel for collapse(2)           1      0.000238     0.12x         12%     ok
+parallel for (outer loop)          2      0.000418     0.07x          3%     ok
+parallel for collapse(2)           2      0.000473     0.06x          3%     ok
+parallel for (outer loop)          4      0.000633     0.05x          1%     ok
+parallel for collapse(2)           4      0.000620     0.05x          1%     ok
+parallel for (outer loop)          8      0.000845     0.03x          0%     ok
+parallel for collapse(2)           8      0.001037     0.03x          0%     ok
+
+=== matrix add, 4 x 4194304 (few rows, very wide), time per call ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     43.998699     1.00x        100%     ok
+parallel for (outer loop)          1     30.537930     1.44x        144%     ok
+parallel for collapse(2)           1     33.178797     1.33x        133%     ok
+parallel for (outer loop)          2     28.668023     1.53x         77%     ok
+parallel for collapse(2)           2     28.076158     1.57x         78%     ok
+parallel for (outer loop)          4     21.244383     2.07x         52%     ok
+parallel for collapse(2)           4     21.929719     2.01x         50%     ok
+parallel for (outer loop)          8     25.330767     1.74x         22%     ok
+parallel for collapse(2)           8     25.289470     1.74x         22%     ok
+
+=== matrix add, 4096 x 4096 (large square), time per call ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     32.299742     1.00x        100%     ok
+parallel for (outer loop)          1     31.921364     1.01x        101%     ok
+parallel for collapse(2)           1     32.476271     0.99x         99%     ok
+parallel for (outer loop)          2     27.905717     1.16x         58%     ok
+parallel for collapse(2)           2     28.289122     1.14x         57%     ok
+parallel for (outer loop)          4     21.254138     1.52x         38%     ok
+parallel for collapse(2)           4     21.238260     1.52x         38%     ok
+parallel for (outer loop)          8     25.597726     1.26x         16%     ok
+parallel for collapse(2)           8     24.864028     1.30x         16%     ok

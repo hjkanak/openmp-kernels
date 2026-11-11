@@ -1,0 +1,37 @@
+
+=== data race demo, n = 10000000, 8 threads ===
+expected sum: 5005000000
+  unsynchronised run 1: 625625000      (wrong)
+  unsynchronised run 2: 625625000      (wrong)
+  unsynchronised run 3: 625625000      (wrong)
+  unsynchronised run 4: 625625000      (wrong)
+  unsynchronised run 5: 625625000      (wrong)
+5 of 5 unsynchronised runs gave a wrong total
+
+=== array sum, n = 10000000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1      5.960698     1.00x        100%     ok
+reduction(+:sum)                   1      5.876347     1.01x        101%     ok
+atomic                             1     41.046011     0.15x         15%     ok
+critical                           1    125.679339     0.05x          5%     ok
+reduction(+:sum)                   2      4.747303     1.26x         63%     ok
+atomic                             2     99.634959     0.06x          3%     ok
+critical                           2    262.417265     0.02x          1%     ok
+reduction(+:sum)                   4      3.813752     1.56x         39%     ok
+atomic                             4    117.303824     0.05x          1%     ok
+critical                           4    446.992226     0.01x          0%     ok
+reduction(+:sum)                   8      4.088096     1.46x         18%     ok
+atomic                             8    129.592696     0.05x          1%     ok
+critical                           8    528.131286     0.01x          0%     ok
+
+=== array sum, n = 100000000 ===
+variant                      threads     time (ms)   speedup  efficiency  check
+serial                             1     54.424668     1.00x        100%     ok
+reduction(+:sum)                   1     63.286809     0.86x         86%     ok
+atomic                             1    421.014943     0.13x         13%     ok
+reduction(+:sum)                   2     41.827654     1.30x         65%     ok
+atomic                             2   1048.529195     0.05x          3%     ok
+reduction(+:sum)                   4     38.393204     1.42x         35%     ok
+atomic                             4   1128.640994     0.05x          1%     ok
+reduction(+:sum)                   8     41.575158     1.31x         16%     ok
+atomic                             8   1316.153713     0.04x          1%     ok
